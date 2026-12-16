@@ -24,7 +24,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Free up disk space
         uses: jlumbroso/free-disk-space@v1.3.1
@@ -39,6 +39,11 @@ jobs:
 
       - name: Install build dependencies
         run: |
+          for f in /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+            if [ -f "$f" ] && grep -qi 'packages\.microsoft\.com' "$f"; then
+              sudo rm -f "$f"
+            fi
+          done
           sudo apt-get update
           sudo apt-get -y install \
             build-essential ccache clang flex bison g++ gawk gcc-multilib \
@@ -108,7 +113,7 @@ jobs:
           ls -lh out
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: immortalwrt-rockchip-armv8-nsy_g68-plus
           path: out/*
@@ -120,7 +125,7 @@ jobs:
         run: echo "name=$(date +%Y.%m.%d)-${{ github.run_number }}" >> "$GITHUB_OUTPUT"
 
       - name: Create release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.tag.outputs.name }}
           name: NSY G68-Plus ${{ steps.tag.outputs.name }}

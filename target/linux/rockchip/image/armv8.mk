@@ -354,7 +354,7 @@ define Device/nsy_g68-plus
   UBOOT_DEVICE_NAME := nsy-g68-plus-rk3568
   FILESYSTEMS := ext4
   DEVICE_PACKAGES := kmod-mt7916-firmware kmod-switch-rtl8367b swconfig wpad-openssl \
-	sfdisk resize2fs kmod-inet-diag kmod-nft-tproxy kmod-tun
+	sfdisk resize2fs kmod-inet-diag kmod-nft-tproxy kmod-tun kmod-dummy kmod-nft-socket
 endef
 TARGET_DEVICES += nsy_g68-plus
 
